@@ -1,0 +1,27 @@
+{
+  "name": "aseb-certification",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "push:products": "node --env-file=.env.local scripts/push-products.js",
+    "sync:save-object": "node --env-file=.env.local scripts/sync/save-object.js",
+    "sync:save-objects": "node --env-file=.env.local scripts/sync/save-objects.js",
+    "sync:partial-update-object": "node --env-file=.env.local scripts/sync/partial-update-object.js",
+    "sync:partial-update-objects": "node --env-file=.env.local scripts/sync/partial-update-objects.js",
+    "sync:delete-object": "node --env-file=.env.local scripts/sync/delete-object.js",
+    "sync:delete-objects": "node --env-file=.env.local scripts/sync/delete-objects.js",
+    "sync:replace-all": "node --env-file=.env.local scripts/sync/replace-all-objects.js",
+    "relevance:textual": "node --env-file=.env.local scripts/textual-relevance.js",
+    "relevance:business": "node --env-file=.env.local scripts/business-relevance.js"
+  },
+  "devDependencies": {
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "algoliasearch": "^5.64.0"
+  }
+}
