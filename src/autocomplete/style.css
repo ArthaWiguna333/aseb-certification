@@ -1,0 +1,20 @@
+.product-hit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.product-hit__image {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.product-hit__title {
+  flex: 1;
+}
+
+.product-hit__price {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,95 @@
+.search-layout {
+  display: grid;
+  /* minmax(0, 1fr) stops wide content (like pagination) stretching the column past the page */
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .search-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Nova keeps every page link on one row. Let them wrap on narrow screens */
+.ais-Pagination .ais-Pagination-list {
+  flex-wrap: wrap;
+}
+
+/* All selected categories sit in one item, which Nova keeps on one row.
+   Let them wrap and stay inside the results column */
+.ais-CurrentRefinements-item {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  max-width: 100%;
+}
+
+/* Each selected value is its own chip, so its ✕ clearly belongs to it */
+.ais-CurrentRefinements-category {
+  margin-left: 0; /* the gap above spaces them now, so wrapped rows line up */
+  padding: 2px 4px 2px 8px;
+  border-radius: var(--ais-border-radius-sm);
+  background-color: rgba(var(--ais-muted-color-rgb), 0.15);
+}
+
+.ais-CurrentRefinements-delete {
+  margin-left: 4px;
+}
+
+.search-filters h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+#clear-refinements,
+#hits,
+#pagination {
+  margin-top: 16px;
+}
+
+/* Nova shows hits as a grid of cards. We want one result per row */
+.ais-Hits-list {
+  grid-template-columns: 1fr;
+}
+
+.ais-Hits-item {
+  padding: 16px;
+}
+
+.search-hit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.search-hit__image {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.search-hit__body {
+  flex: 1;
+}
+
+.search-hit__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.search-hit__brand {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.search-hit__description {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.search-hit__price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

@@ -16,12 +16,15 @@
     "sync:delete-objects": "node --env-file=.env.local scripts/sync/delete-objects.js",
     "sync:replace-all": "node --env-file=.env.local scripts/sync/replace-all-objects.js",
     "relevance:textual": "node --env-file=.env.local scripts/textual-relevance.js",
-    "relevance:business": "node --env-file=.env.local scripts/business-relevance.js"
+    "relevance:business": "node --env-file=.env.local scripts/business-relevance.js",
+    "settings:facets": "node --env-file=.env.local scripts/facets.js"
   },
   "devDependencies": {
     "vite": "^8.3.6"
   },
   "dependencies": {
-    "algoliasearch": "^5.64.0"
+    "algoliasearch": "^5.64.0",
+    "instantsearch.css": "^8.25.1",
+    "instantsearch.js": "^4.123.0"
   }
 }

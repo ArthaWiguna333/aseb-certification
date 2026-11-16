@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InstantSearch page | Algolia training</title>
+  </head>
+  <body>
+    <main>
+      <a class="back-link" href="/">← All demos</a>
+      <h1>InstantSearch page</h1>
+      <p>A search page built only from the default InstantSearch widgets.</p>
+
+      <div id="searchbox"></div>
+
+      <div class="search-layout">
+        <aside class="search-filters">
+          <h2>Category</h2>
+          <div id="refinement-list"></div>
+          <div id="clear-refinements"></div>
+        </aside>
+
+        <section class="search-results">
+          <div id="current-refinements"></div>
+          <div id="hits"></div>
+          <div id="pagination"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/instantsearch/main.js"></script>
+  </body>
+</html>

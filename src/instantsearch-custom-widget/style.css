@@ -1,0 +1,5 @@
+/* Layout and hit styles come from ../instantsearch/style.css. This only adds the radio */
+.radio-list__radio {
+  margin: 0 10px 0 0;
+  accent-color: rgb(var(--ais-primary-color-rgb));
+}
