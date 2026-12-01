@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product | Algolia training</title>
+  </head>
+  <body>
+    <main>
+      <a class="back-link" href="/events.html">← Back to search</a>
+      <div id="account"></div>
+
+      <p id="product-message">Loading product…</p>
+
+      <article class="product" id="product" hidden>
+        <img class="product__image" id="product-image" alt="" width="240" height="240" />
+        <div class="product__body">
+          <p class="product__category" id="product-category"></p>
+          <h1 class="product__title" id="product-title"></h1>
+          <p class="product__brand" id="product-brand"></p>
+          <p class="product__price" id="product-price"></p>
+          <p id="product-description"></p>
+          <button type="button" class="product__add-to-cart" id="add-to-cart">Add to cart</button>
+        </div>
+      </article>
+    </main>
+    <script type="module" src="/src/product/main.js"></script>
+  </body>
+</html>

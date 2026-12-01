@@ -1,0 +1,29 @@
+/* The fake sign-in bar from fake-auth.js */
+.account-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.account-bar__status {
+  margin: 0;
+  overflow-wrap: anywhere; /* long tokens wrap instead of widening the page on phones */
+}
+
+.account-bar__button {
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}

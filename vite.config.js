@@ -10,6 +10,8 @@ export default defineConfig({
         autocomplete: resolve(import.meta.dirname, 'autocomplete.html'),
         instantsearch: resolve(import.meta.dirname, 'instantsearch.html'),
         instantsearchCustomWidget: resolve(import.meta.dirname, 'instantsearch-custom-widget.html'),
+        events: resolve(import.meta.dirname, 'events.html'),
+        product: resolve(import.meta.dirname, 'product.html'),
       },
     },
   },

@@ -1,7 +1,7 @@
 import { liteClient as algoliasearch } from 'algoliasearch/lite'
 
-const appId = import.meta.env.VITE_ALGOLIA_APP_ID
-const searchKey = import.meta.env.VITE_ALGOLIA_SEARCH_KEY
+export const appId = import.meta.env.VITE_ALGOLIA_APP_ID
+export const searchKey = import.meta.env.VITE_ALGOLIA_SEARCH_KEY
 export const indexName = import.meta.env.VITE_ALGOLIA_INDEX_NAME
 
 if (!appId || !searchKey || !indexName) {

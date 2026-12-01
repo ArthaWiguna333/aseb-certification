@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events | Algolia training</title>
+  </head>
+  <body>
+    <main>
+      <a class="back-link" href="/">← All demos</a>
+      <div id="account"></div>
+      <h1>Events</h1>
+      <p>The InstantSearch page with click and conversion events. Open a product to send events from its own page too.</p>
+
+      <div id="searchbox"></div>
+
+      <div class="search-layout">
+        <aside class="search-filters">
+          <h2>Category</h2>
+          <div id="refinement-list"></div>
+          <div id="clear-refinements"></div>
+        </aside>
+
+        <section class="search-results">
+          <div id="current-refinements"></div>
+          <div id="hits"></div>
+          <div id="pagination"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/events/main.js"></script>
+  </body>
+</html>

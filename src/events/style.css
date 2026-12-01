@@ -1,0 +1,49 @@
+/* Layout and hit styles come from ../instantsearch/style.css. This only adds the product link
+   and the Add to cart button */
+
+/* The title link stretches over the whole card (its ::after fills the item),
+   so clicking anywhere on the card opens the product page */
+.ais-Hits-item {
+  position: relative;
+}
+
+.search-hit__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.search-hit__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.search-hit__link:hover,
+.search-hit__link:focus-visible {
+  text-decoration: underline;
+}
+
+.search-hit__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.search-hit__add-to-cart {
+  position: relative; /* sits above the stretched link, so it can still be pressed */
+  z-index: 1;
+  padding: 4px 12px;
+  border: 1px solid rgb(var(--ais-primary-color-rgb));
+  border-radius: var(--ais-border-radius-sm);
+  background: none;
+  color: rgb(var(--ais-primary-color-rgb));
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.search-hit__add-to-cart:hover {
+  background-color: rgba(var(--ais-primary-color-rgb), 0.1);
+}

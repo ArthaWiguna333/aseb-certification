@@ -123,12 +123,81 @@ A connector is a built-in function that links our own UI to the Algolia search s
 
 ## 5. Events (module 16)
 
-- [ ] Module 16: Send and Format Events to Power Smarter Search Experiences (code along)
+- ✅ Module 16: Send and Format Events to Power Smarter Search Experiences (code along)
 
 **Done when:**
 
-- [ ] Click and conversion events are sent with queryID
-- [ ] Events are visible in the Algolia dashboard
+- ✅ Click and conversion events are sent with queryID
+- ✅ Events are visible in the Algolia dashboard
+
+### Notes: what events are for
+
+Events tell Algolia what users do after they search. There are three types: a view (they saw an item), a click (they clicked an item) and a conversion (they did what the site wants them to do, such as adding to cart, buying, signing up or sending an enquiry). Every event carries a `userToken` (who did it). Events from a results list also carry the `queryID` (which search led to it), so Algolia can credit that search. Demos: `/events.html` and `/product.html`, summarised in 'Notes: events in our demo' below.
+
+| Feature | Uses events for | Needs `queryID` |
+|---|---|---|
+| Click and conversion analytics | Click-through rate, conversion rate and average click position for each search | Yes |
+| A/B testing | Comparing clicks and conversions between variants | Yes |
+| Dynamic Re-Ranking | Moving popular results higher for that query | Yes |
+| Personalization | Reordering results for each user | No |
+| Recommend | Training models such as 'frequently bought together' | No |
+
+**User tokens:** every event needs a `userToken`, an anonymous ID for the browser. We send the same one with searches and events, even after sign-in, because Personalization needs them to match. After sign-in we also add `authenticatedUserToken` (our own user ID, never an email address or name) to events, which links the person's history before and after signing in. Personalization ignores it. Without `useCookie: true`, which needs the visitor's consent, the anonymous token changes on every page load.
+
+For example, Sam's laptop is `anonymous-AAA` and Sam's phone is `anonymous-BBB`. With only `userToken`, Algolia sees two unrelated people. Once Sam signs in on both, their events also carry `authenticatedUserToken: sam-123`, so Algolia can tell both browsers are the same person.
+
+| | `userToken` | `authenticatedUserToken` |
+|---|---|---|
+| Search analytics | Counts users (from the token on searches) | Not mentioned in the docs |
+| Click and conversion rates | Not needed, these use the `queryID` | Not needed |
+| Personalization | The profile key, so it must match on searches and events | Not used |
+| Recommend | Links events to a user profile | Not mentioned in the docs |
+| Linking sessions | One anonymous ID per browser | Joins those IDs to one person |
+
+`userToken` does the work: analytics, Personalization and Recommend all key off it. `authenticatedUserToken` only records which browsers belong to the same person. The [user token page](https://www.algolia.com/doc/guides/sending-events/concepts/usertoken) doesn't say which features use that link.
+
+### Notes: sendEvent vs aa
+
+`sendEvent` is InstantSearch's shortcut. Inside a widget, it fills in `index`, `queryID`, `objectIDs` and `positions` from the hit, then calls `aa` (the `search-insights` library) for us. Anywhere else, such as a product page, checkout or sign-in, we call `aa` and pass every field. We never send the same action both ways, or it counts twice. With `insights` on, InstantSearch also sends views, result clicks and filter clicks by itself, but never conversions.
+
+```js
+// The same click, both ways
+sendEvent('click', hit, 'Product Clicked')
+
+aa('clickedObjectIDsAfterSearch', {
+  eventName: 'Product Clicked',
+  index: 'dev_products',
+  queryID: hit.__queryID,
+  objectIDs: [hit.objectID],
+  positions: [hit.__position],
+})
+```
+
+### Notes: common events
+
+`…AfterSearch` methods credit a search, so they need the `queryID`. The others are for actions outside search and only feed Personalization and Recommend. `eventName` is our own label.
+
+| What happened | `aa` method | Needs | With `sendEvent` |
+|---|---|---|---|
+| Clicked a search result | `clickedObjectIDsAfterSearch` | `queryID`, `objectIDs`, `positions` | `sendEvent('click', hit, name)` |
+| Converted after a search | `convertedObjectIDsAfterSearch` | `queryID`, `objectIDs` | `sendEvent('conversion', hit, name)` |
+| Added to cart or purchased after a search, with revenue | `addedToCartObjectIDsAfterSearch`, `purchasedObjectIDsAfterSearch` | The above plus `objectData`, `value`, `currency` | Usually `aa` |
+| Clicked or converted outside search | `clickedObjectIDs`, `convertedObjectIDs` | `objectIDs` | Not possible, use `aa` |
+| Clicked a filter | `clickedFilters` | `filters` | Sent by itself |
+| Saw items | `viewedObjectIDs` | `objectIDs` | Sent by itself for results |
+
+### Notes: events in our demo
+
+The Events page ([src/events/main.js](src/events/main.js)) sends events through InstantSearch, and the product page ([src/product/main.js](src/product/main.js)) calls `aa`. Both share one `search-insights` setup with the cookie on ([src/lib/insights.js](src/lib/insights.js)). The fake sign-in ([src/lib/fake-auth.js](src/lib/fake-auth.js)) adds `authenticatedUserToken: "demo-user-1"` to every event. The `queryID` reaches the product page in its URL (`?objectID=…&queryID=…`).
+
+| Page | When | Event | Sent by |
+|---|---|---|---|
+| Events | Results appear | Hits Viewed (view) | InstantSearch |
+| Events | A category is ticked | Filter Applied (filter click) | InstantSearch |
+| Events | A product is clicked | Product Clicked (click after search) | `sendEvent` |
+| Events | Add to cart | Product Added To Cart (conversion after search) | `sendEvent` |
+| Product | The page loads | Product Viewed (view) | `aa` |
+| Product | Add to cart | Product Added To Cart (conversion after search, or without a search if the URL has no `queryID`) | `aa` |
 
 ## 6. Capstone build
 
