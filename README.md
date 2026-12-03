@@ -87,6 +87,35 @@ The first seven measure how well the text matches (textual relevance). `custom` 
 
 **Why sorting needs a replica:** in Algolia, sort order is a setting of the index, not a parameter of the search, so one index can only have one order. Algolia is fast because it does the sorting work when records are indexed, not when someone searches. Each index stores its records already arranged by its `ranking` settings, so a search only has to find matches in a list that's already in order. There's no `orderBy` option to send with a query. To change the order we change the index's `ranking`, and that applies to every search on that index. So each extra order gets its own replica: a synced copy of the records with its own `ranking`.
 
+### Notes: standard vs virtual replicas
+
+There are two kinds of replica. From the front end they work the same: when the user picks an order, InstantSearch sends the same query and filters to the replica's index name. The differences are behind the scenes, in what Algolia stores and where the sort rule is allowed to go.
+
+| | Standard replica | Virtual replica |
+|---|---|---|
+| Declared on the primary | `replicas: ['dev_products_price_asc']` | `replicas: ['virtual(dev_products_price_asc)']` |
+| Records | A full copy, kept in sync. Counts towards the record limit | No copy. It reads the primary's records |
+| Where the sort goes | First in `ranking`: `['asc(price)', 'typo', 'geo', …]` | In `customRanking`, after relevance. A virtual replica can't change `ranking` |
+| What the user sees | **Exhaustive sort**: every match, in strict order, weak matches included | **Relevant sort**: only the strong matches, sorted. `relevancyStrictness` (0 to 100) sets how strict 'strong' is, and 0 keeps every match |
+
+For example, in the capstone, searching 'counselling' and sorting A to Z on a standard replica puts 'Bereavement support line' first. It's only tagged 'Cancer counselling', a weak match, but 'B' comes before 'C'. On a virtual replica, the services with 'counselling' in their name would most likely come first, A to Z, and the weak matches would drop out.
+
+**Why both exist:**
+
+- **Standard replicas came first.** They're the copy described in 'Why sorting needs a replica' above: one index has one built-in order, so another order needs another copy of the records.
+- **Virtual replicas came later, to fix two side effects.** Strict sorting buried good matches: search 'iPhone' in a shop, sort by price low to high, and cables and cases come first, with the phones pages away. And the copies got expensive: a million products with five sort options means six million records, and every change is written six times.
+
+**Choosing one:**
+
+| If | Use |
+|---|---|
+| People expect a complete list in strict order (a directory, A to Z, newest first, browsing a category) | Standard |
+| People type a search, then sort, and only want the good matches reordered (price low to high after searching 'iPhone') | Virtual |
+| There are many records and many sort options, so the copies get expensive | Virtual |
+| The replica needs settings of its own beyond the sort | Standard |
+
+Which Algolia plans include virtual replicas has changed over time, so we check the plan before promising one to a client. The capstone uses standard replicas: its 'A to Z' is a directory-style list, so people expect every matching service, alphabetically.
+
 ## 4. User experience (modules 10 to 15)
 
 - ✅ Module 10: Comparing Frontend and Backend Search Approaches
