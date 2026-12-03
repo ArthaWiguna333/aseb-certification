@@ -236,5 +236,9 @@ Build one sandbox app end to end that covers data foundation, relevance, UX and 
 
 **Done when:**
 
-- [ ] All repo items from subtasks 2 to 5 work together in one app
-- [ ] README explains relevance decisions (searchable attribute order and what custom ranking does)
+- ✅ All repo items from subtasks 2 to 5 work together in one app
+- ✅ README explains relevance decisions (searchable attribute order and what custom ranking does)
+
+### Notes: capstone
+
+We built the capstone in its own repo, [aseb-capstone-project](https://github.com/ArthaWiguna333/aseb-capstone-project)
