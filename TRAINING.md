@@ -85,6 +85,8 @@ The first seven measure how well the text matches (textual relevance). `custom` 
 
 **Sort-by:** sorts every result strictly by one attribute (for example price) before relevance. We use it only when the user picks an order from a 'Sort by' dropdown, and always on a replica index, never the main one, so default search stays sorted by relevance.
 
+**Why sorting needs a replica:** in Algolia, sort order is a setting of the index, not a parameter of the search, so one index can only have one order. Algolia is fast because it does the sorting work when records are indexed, not when someone searches. Each index stores its records already arranged by its `ranking` settings, so a search only has to find matches in a list that's already in order. There's no `orderBy` option to send with a query. To change the order we change the index's `ranking`, and that applies to every search on that index. So each extra order gets its own replica: a synced copy of the records with its own `ranking`.
+
 ## 4. User experience (modules 10 to 15)
 
 - ✅ Module 10: Comparing Frontend and Backend Search Approaches
